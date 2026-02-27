@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. James Ayers</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f7f5f0;
+      --text: #1a1a18;
+      --muted: #6b6b62;
+      --accent: #2d5a3d;
+      --rule: #d4d0c8;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --mono: 'DM Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--serif);
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 4rem;
+      background: rgba(247,245,240,0.93);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .nav-name {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    header {
+      padding: 10rem 4rem 5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+      opacity: 0;
+      transform: translateY(24px);
+      animation: fadeUp 0.8s ease forwards 0.1s;
+    }
+
+    .hero-label {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      margin-bottom: 2rem;
+    }
+
+    h1 em { font-style: italic; color: var(--accent); }
+
+    .hero-summary {
+      font-size: 1.15rem;
+      font-weight: 300;
+      color: var(--muted);
+      max-width: 620px;
+      line-height: 1.8;
+      margin-bottom: 3rem;
+    }
+
+    .contact-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem 3rem;
+      border-top: 1px solid var(--rule);
+      padding-top: 2rem;
+    }
+
+    .contact-strip a, .contact-strip span {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .contact-strip a:hover { color: var(--accent); }
+
+    /* PHOTO STRIP */
+    .photo-strip {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1.2fr;
+      gap: 3px;
+      height: 360px;
+    }
+
+    .photo-strip img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: saturate(0.82) brightness(0.95);
+      transition: filter 0.5s ease;
+    }
+
+    .photo-strip img:hover { filter: saturate(1.05) brightness(1.02); }
+
+    .photo-caption {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: right;
+      padding: 0.6rem 4rem 0 0;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    /* MAIN */
+    main { max-width: 1000px; margin: 0 auto; padding: 0 4rem 8rem; }
+
+    section {
+      padding: 5rem 0;
+      border-top: 1px solid var(--rule);
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp 0.7s ease forwards;
+    }
+
+    section:nth-child(1) { animation-delay: 0.3s; }
+    section:nth-child(2) { animation-delay: 0.45s; }
+    section:nth-child(3) { animation-delay: 0.6s; }
+    section:nth-child(4) { animation-delay: 0.75s; }
+    section:nth-child(5) { animation-delay: 0.9s; }
+    section:nth-child(6) { animation-delay: 1.0s; }
+
+    .section-header {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .section-label {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding-top: 0.35rem;
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: 2.2rem;
+      font-weight: 300;
+      letter-spacing: -0.01em;
+      margin-bottom: 2.5rem;
+    }
+
+    .exp-grid {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 0 3rem;
+    }
+
+    .exp-item { display: contents; }
+
+    .exp-item + .exp-item .exp-date,
+    .exp-item + .exp-item .exp-content {
+      border-top: 1px solid var(--rule);
+      padding-top: 2rem;
+      margin-top: 2rem;
+    }
+
+    .exp-date {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      padding-top: 0.2rem;
+    }
+
+    .exp-content { padding-bottom: 2rem; }
+
+    .exp-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.25rem; }
+
+    .exp-org {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .exp-desc { font-size: 0.95rem; font-weight: 300; color: var(--muted); line-height: 1.75; }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1px;
+      background: var(--rule);
+      border: 1px solid var(--rule);
+    }
+
+    .skill-cell { background: var(--bg); padding: 1.5rem; }
+
+    .skill-category {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+
+    .skill-items { font-size: 0.92rem; font-weight: 300; color: var(--muted); line-height: 1.7; }
+
+    .pub-list { list-style: none; }
+
+    .pub-list li {
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.75;
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .pub-list li:first-child { border-top: 1px solid var(--rule); }
+
+    .pub-list a {
+      color: var(--accent);
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+    }
+
+    .pub-list a:hover { text-decoration: underline; }
+
+    .edu-item { margin-bottom: 2.5rem; }
+    .edu-degree { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.2rem; }
+
+    .edu-inst {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+
+    .edu-year { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); margin-top: 0.15rem; }
+    .edu-thesis { font-size: 0.88rem; font-style: italic; color: var(--muted); margin-top: 0.4rem; }
+
+    /* BLOG */
+    .blog-hero-img {
+      width: 100%;
+      height: 440px;
+      object-fit: cover;
+      object-position: center 40%;
+      display: block;
+      margin-bottom: 3rem;
+      filter: saturate(0.78) brightness(0.93);
+    }
+
+    .blog-meta {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .blog-date {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    .blog-tag {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 0.2rem 0.6rem;
+    }
+
+    .blog-title {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.5rem;
+    }
+
+    .blog-epigraph {
+      font-size: 0.92rem;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--muted);
+      border-left: 2px solid var(--rule);
+      padding-left: 1.2rem;
+      margin-bottom: 2.5rem;
+      line-height: 1.75;
+      max-width: 560px;
+    }
+
+    .blog-body { max-width: 700px; }
+
+    .blog-body p {
+      font-size: 1.02rem;
+      font-weight: 300;
+      line-height: 1.9;
+      color: #2a2a26;
+      margin-bottom: 1.6rem;
+    }
+
+    .blog-body p:first-child::first-letter {
+      font-size: 3.8rem;
+      font-weight: 300;
+      float: left;
+      line-height: 0.78;
+      margin: 0.05em 0.12em 0 0;
+      color: var(--accent);
+    }
+
+    .blog-pull {
+      border-left: 2px solid var(--accent);
+      padding: 0.75rem 0 0.75rem 1.8rem;
+      margin: 2.5rem 0;
+      font-size: 1.18rem;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--accent);
+      line-height: 1.6;
+    }
+
+    .blog-inline-img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      object-position: center 55%;
+      display: block;
+      margin: 3rem 0;
+      filter: saturate(0.78) brightness(0.94);
+    }
+
+    .blog-references {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    .blog-references h4 {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .blog-references p {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.02em;
+      line-height: 1.75;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .blog-references a { color: var(--accent); text-decoration: none; }
+    .blog-references a:hover { text-decoration: underline; }
+
+    .blog-substack-link {
+      display: inline-block;
+      margin-top: 2.5rem;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent);
+      padding-bottom: 2px;
+      transition: opacity 0.2s;
+    }
+
+    .blog-substack-link:hover { opacity: 0.65; }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 700px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { gap: 1.2rem; font-size: 0.62rem; }
+      header, main { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .section-header { grid-template-columns: 1fr; gap: 0.5rem; }
+      .exp-grid { grid-template-columns: 1fr; }
+      .exp-date { padding-bottom: 0.25rem; }
+      .exp-item + .exp-item .exp-date { border-top: none; padding-top: 0; margin-top: 0; }
+      .photo-strip { height: 220px; grid-template-columns: 1fr 1fr; }
+      .photo-strip img:last-child { display: none; }
+      .photo-caption { padding-right: 1.5rem; }
+      .blog-hero-img { height: 260px; }
+      .blog-inline-img { height: 200px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-name">Dr. James Ayers</span>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#blog">Writing</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header>
+  <p class="hero-label">Researcher · Educator · Sustainability Leader</p>
+  <h1>Dr. James<br><em>Ayers</em></h1>
+  <p class="hero-summary">A passionate researcher and educator with a PhD in education, sustainability and leadership. Background in communications and journalism, with a track record of leading organisation-wide change management and communication projects for major universities.</p>
+  <div class="contact-strip" id="contact">
+    <span>+46 729 734 665</span>
+    <a href="mailto:james.ayers@bth.se">james.ayers@bth.se</a>
+    <a href="https://linkedin.com/in/james-ayers-bth" target="_blank">linkedin.com/in/james-ayers-bth</a>
+  </div>
+</header>
+
+<!-- NATURE PHOTO STRIP -->
+<div class="photo-strip">
+  <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=900&q=80" alt="Misty forest at dawn" />
+  <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80" alt="Ocean horizon" />
+  <img src="https://images.unsplash.com/photo-1477414348463-c0eb7f1359b6?w=700&q=80" alt="Autumn forest canopy" />
+</div>
+<p class="photo-caption">Nature · Transition · Becoming</p>
+
+<main>
+
+  <section id="experience">
+    <div class="section-header">
+      <span class="section-label">Experience</span>
+      <h2>Professional &amp; Academic</h2>
+    </div>
+    <div class="exp-grid">
+
+      <div class="exp-item">
+        <div class="exp-date">Current</div>
+        <div class="exp-content">
+          <div class="exp-title">Co-Director, Masters of Strategic Leadership towards Sustainability (MSLS)</div>
+          <div class="exp-org">Blekinge Institute of Technology (BTH) · Department of Strategic Sustainable Development</div>
+          <div class="exp-desc">Leadership position with strategic oversight over program content, pedagogy, learning design, and student relationships. Teaching includes leading in complexity, sustainability science, and transdisciplinary participatory processes to address complex socio-ecological problems.</div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">Current</div>
+        <div class="exp-content">
+          <div class="exp-title">Adjunct Lecturer – Researcher</div>
+          <div class="exp-org">Blekinge Institute of Technology (BTH) · Department of Strategic Sustainable Development</div>
+          <div class="exp-desc">Active researcher and published author in the field of education for sustainability, with a focus on sustainability leadership, transformational learning, and competencies-based learning for sustainability.</div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">Previous</div>
+        <div class="exp-content">
+          <div class="exp-title">Sustainability and Pedagogy Development Lead</div>
+          <div class="exp-org">Swinburne University of Technology · Engineering Practice Academy</div>
+          <div class="exp-desc">Sustainability lead embedding sustainability contexts into the Academy — a radical and innovative pedagogical response to traditional engineering education, aimed at cultivating students able to address complex global challenges.</div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">Previous</div>
+        <div class="exp-content">
+          <div class="exp-title">Lead Learning Facilitator</div>
+          <div class="exp-org">Engineers Without Borders Australia (EWB) · Humanitarian Design Summit (India, Nepal, Cambodia)</div>
+          <div class="exp-desc">Head facilitator responsible for leading 10 facilitators and 50 students across two- to three-week international transformational learning programs. Responsible for well-being, educational content, design, logistics, and implementation for over 400 students over three years.</div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">Previous</div>
+        <div class="exp-content">
+          <div class="exp-title">Communications and Marketing Manager</div>
+          <div class="exp-org">Engineers Without Borders Australia (EWB)</div>
+          <div class="exp-desc">Developed and implemented EWB's strategic communication strategy for its 25,000-person community. Led organisation-wide communications education programs, restructuring the organisation towards a decentralised communication system.</div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">Previous</div>
+        <div class="exp-content">
+          <div class="exp-title">Sustainability Initiatives Advisor</div>
+          <div class="exp-org">La Trobe University · Department of Sustainability</div>
+          <div class="exp-desc">Part of a centralised team mandated with embedding and integrating sustainability within all levels of the 35,000-person university. Projects ranged from education to advocacy and included large-scale multimillion-dollar retrofits to small-scale student-led initiatives. Lead writer of the world's first university-focused GRI sustainability report.</div>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">Previous</div>
+        <div class="exp-content">
+          <div class="exp-title">Sustainability Communications and Engagement Officer</div>
+          <div class="exp-org">La Trobe University · Department of Sustainability</div>
+          <div class="exp-desc">Reporting to senior management. Responsible for developing and implementing a university-wide sustainability communication strategy within a newly developed and centralised sustainability team.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-header">
+      <span class="section-label">Skills</span>
+      <h2>Areas of Expertise</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-cell">
+        <div class="skill-category">Research</div>
+        <div class="skill-items">Qualitative research<br>Action research<br>Academic publishing<br>Peer review</div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-category">Education</div>
+        <div class="skill-items">Learning design<br>Transformational pedagogy<br>Competencies-based learning<br>Reflective practice</div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-category">Sustainability</div>
+        <div class="skill-items">Sustainability leadership<br>Strategic sustainable development<br>Systems thinking<br>Complexity leadership</div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-category">Communications</div>
+        <div class="skill-items">Strategic communications<br>Journalism<br>Change management<br>Stakeholder engagement</div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-category">Program Leadership</div>
+        <div class="skill-items">Curriculum design<br>Student relations<br>Cross-cultural facilitation<br>Organisational change</div>
+      </div>
+      <div class="skill-cell">
+        <div class="skill-category">Languages</div>
+        <div class="skill-items">English (native)<br>Swedish (working)</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="section-header">
+      <span class="section-label">Education</span>
+      <h2>Academic Background</h2>
+    </div>
+    <div>
+      <div class="edu-item">
+        <div class="edu-degree">Doctor of Philosophy (PhD)</div>
+        <div class="edu-inst">Blekinge Institute of Technology (BTH) · Department of Strategic Sustainable Development</div>
+        <div class="edu-year">2018 – 2024</div>
+        <div class="edu-thesis">Thesis: Education to Enhance Leaders' Capabilities to Lead Effectively in Complexity towards Sustainability</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-degree">Masters in Strategic Leadership towards Sustainability</div>
+        <div class="edu-inst">Blekinge Institute of Technology (BTH) · Karlskrona, Sweden</div>
+        <div class="edu-year">2013 – 2014</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-degree">Graduate Diploma of Journalism</div>
+        <div class="edu-inst">La Trobe University · Melbourne, Australia</div>
+        <div class="edu-year">2007 – 2008</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-degree">Bachelor of Creative Arts</div>
+        <div class="edu-inst">La Trobe University · Melbourne, Australia</div>
+        <div class="edu-year">2004 – 2007</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="publications">
+    <div class="section-header">
+      <span class="section-label">Publications</span>
+      <h2>Academic Work</h2>
+    </div>
+    <ul class="pub-list">
+      <li>
+        Ayers, J., Missimer, M., &amp; Bryant, J. (2023). Intrapersonal capacities for sustainability: A change agent perspective on the 'inner dimension' of sustainability work. <em>Sustainability Science</em>, 18(3), 1181–1197.
+        <br><a href="https://doi.org/10.1007/s11625-022-01288-8" target="_blank">doi.org/10.1007/s11625-022-01288-8</a>
+      </li>
+      <li>
+        Bryant, J., Ayers, J., &amp; Missimer, M. (2023). What transforms? – Transformative learning in a sustainability leadership master's program. <em>International Journal of Sustainability in Higher Education</em>, 24(9), 231–251.
+        <br><a href="https://doi.org/10.1108/IJSHE-03-2022-0086" target="_blank">doi.org/10.1108/IJSHE-03-2022-0086</a>
+      </li>
+      <li>
+        Bryant, J., Ayers, J., Missimer, M., &amp; Broman, G. (2021). Transformational learning for sustainability leadership – essential components in synergy. <em>International Journal of Sustainability in Higher Education</em>, 22(8), 190–207.
+        <br><a href="https://doi.org/10.1108/IJSHE-01-2021-0014" target="_blank">doi.org/10.1108/IJSHE-01-2021-0014</a>
+      </li>
+      <li>
+        Ayers, J., Bryant, J., &amp; Missimer, M. (2020). The Use of Reflective Pedagogies in Sustainability Leadership Education—A Case Study. <em>Sustainability</em>, 12(17), 6726.
+        <br><a href="https://doi.org/10.3390/su12176726" target="_blank">doi.org/10.3390/su12176726</a>
+      </li>
+      <li>
+        Ayers, J. (2020). Competence Literate but Context Lacking? Investigating the Potential of Study Abroad Programs to Promote Sustainability Competence Acquisition in Students. <em>Sustainability</em>, 12(13), 5389.
+        <br><a href="https://doi.org/10.3390/su12135389" target="_blank">doi.org/10.3390/su12135389</a>
+      </li>
+      <li>
+        Ayers, J. (2023). "The Unique Challenge(s) of Sustainability Leadership." Conference paper, <em>Sustainability Science Days</em>, Helsinki.
+        <br><a href="https://doi.org/10.13140/RG.2.2.19798.77125" target="_blank">doi.org/10.13140/RG.2.2.19798.77125</a>
+      </li>
+      <li>
+        Thomson, G.; Ny, H.; Nikulina, V.; Borén, S.; Ayers, J.; Bryant, J. (2020). 'Rapid Scenario Planning' to Support a Regional Sustainability Transformation Vision: A Case Study from Blekinge, Sweden. <em>Sustainability</em>, 12, 6928.
+        <br><a href="https://doi.org/10.3390/su12176928" target="_blank">doi.org/10.3390/su12176928</a>
+      </li>
+    </ul>
+  </section>
+
+  <!-- BLOG -->
+  <section id="blog">
+    <div class="section-header">
+      <span class="section-label">Writing</span>
+      <h2>From the Blog</h2>
+    </div>
+
+    <img
+      src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=1400&q=80"
+      alt="Misty ancient forest — navigating uncertainty and transformation"
+      class="blog-hero-img"
+    />
+
+    <div class="blog-meta">
+      <span class="blog-date">22 March 2025</span>
+      <span class="blog-tag">Philosophy &amp; Sustainability</span>
+    </div>
+
+    <h3 class="blog-title">On a New Sense of Endings</h3>
+
+    <p class="blog-epigraph">
+      'It seems to be a condition attaching to the exercise of thinking about the future that one should assume one's own time to stand in extraordinary relation to it.'<br>
+      <span style="display:block; margin-top:0.5rem; font-style:normal; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.06em;">– Frank Kermode, <em>The Sense of an Ending</em>, 1967</span>
+    </p>
+
+    <div class="blog-body">
+
+      <p>In Frank Kermode's immense study on literature, <em>The Sense of an Ending</em>, he suggests that each generation believes themselves to be living at the 'end' — alive but on the verge of apocalypse. We all, and always, think, he suggests, that we exist at a moment of significant transition, collapse or closure. To make sense of this troubling belief we have learnt to fascinate and fixate on 'endings,' entangling them into the stories we tell, expressing apocalyptic ideas of collapse in our narratives as a way of dealing with the existential uncertainty they pose. By doing so, he says, we aim to ensure our immortality, clarifying our importance by telling stories that reflect the significance of that specific lived time we call 'ours.'</p>
+
+      <p>Reflecting on the 'end' was something I always resonated with. One of my earliest philosophical memories was contemplating what it was like to be born at the end of the world — a musing that sat with me when I couldn't have been more than eight or nine years old. I vividly recall wondering how interesting it was to be born into a world approaching its precipice and contemplating what the experience would be like to live through its 'fall.' It was this memory that led me to Kermode's book — an attempt to situate myself in a universal narrative, and make sense of the strange pattern of thinking I'd experienced. Prescient, considering the work I have found myself in: a vocation immersed in issues of climate change, ecological degradation and the attempt to rectify an ill-balanced society through the creation of a 'sustainable' state. A landscape where stories of collapse hover over our field, these days casting their shadows a little darker than before.</p>
+
+      <p>And reading further, I wondered if those past generations, writing of apocalypse and endings, believing themselves to be witnesses to the 'end,' also felt they had all the needed evidence that it was close, as we do now. Well, maybe. Apocalypse adopts an 'iconographic' form in which reoccurring elements appear — a period of 'decadence,' in which a state of excess occurs, requiring renovation and restructuring, combined with a series of 'terrors' that signal a collapsing status quo. It's a description close to home, suggesting those before us had their own version of our version of the 'certainty' of an approaching 'end.' Our ancestors read, as we now do, into the signs offered by an ominously positioned world.</p>
+
+      <div class="blog-pull">
+        "No longer imminent, the end is immanent" — Kermode suggests our fascination with endings is less about external collapse, and more about a deeply human need for sense-making.
+      </div>
+
+      <p>But what then if we humans tend to <em>always</em> make apocalyptic assumptions, and that we will <em>always</em> see evidence that the end is near? Kermode's work offers a litany of apocalyptic anticipations that humans have lived through over millennia. Humanity has always reflected on chaos and uncertainty as signs of the 'end,' and its expression has as much to do with the lens through which we view the world around us as the external reality we live in. Collapse and its anticipation it seems are synonymous with being human — a defence mechanism, offering preparation for two catastrophic outcomes: death at the hands of apocalypse and death in the prospect of being forgotten.</p>
+
+      <img
+        src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1200&q=80"
+        alt="Open ocean — openness, continuity, and the adjacent possible"
+        class="blog-inline-img"
+      />
+
+      <p>Perhaps we can take some learning from the shared experience of our ancestors. The apocalypse has been consistently and continually falsified, failing to occur despite the wisdom, warning and certainty of authorities throughout time. It's this outcome that suggests we should consider for a moment that maybe narratives of apocalypse and endings are the wrong formulation for our time too — and that potentially there are other stories we could tell. Stories and narratives that re-examine what endings actually are, or what they could possibly be, if we saw them differently. So perhaps the point of this essay is that, by considering the deliberate and cultivated adoption of a different narrative — one of change, opportunity, and dynamism over closure and collapse — we can soften the blow of our anticipated end. Seeing ourselves entwined, rather, in a series of constant transitions and continual transformations of which we take part.</p>
+
+      <p>Some of this rationale comes from the desire to confront my own thinking and fear on the topic — but also to consider the detrimental effects of our narratives on those around us. Reflecting, from the perspective of utility and outcome, how my framing of our global situation to the students I teach influences the ways they inspire and solidify their actions, and how the language we use impacts those on the periphery of our sustainability movement, whom I deeply encourage and desperately want to join. From that perspective it may be worth shifting from narratives of endings and collapse towards a more constructive understanding and presentation of our experience. A position along the lines of Valarie Kaur's provocation that maybe we 'are not in the darkness of the tomb, but the darkness of the womb' — a shift that repositions uncertainty as opportunity, and offers agency as a response to fear.</p>
+
+      <p>Ulrich Beck reflected on the societal impact of climate change by saying in <em>The Metamorphosis of the World</em>, 'it is not about the negative side effects of goods but about the positive side effects of bads' — and what we choose to focus on becomes our legacy. Although the 'bad' is a tangible and constant reality these days, it is an occasion to remember that its qualities of uncertainty and discontent still offer fertile ground for the emergence of something good, and our narratives on more occasions could choose to reflect that. Alfred Hitchcock once said, 'there is no terror in the bang, just in the anticipation of it.' But we can choose the position we take and the story we tell about that anticipation — using awareness of the past as a guide to ease our suffering now, and to help us develop a new sense and narrative on endings.</p>
+
+      <div class="blog-references">
+        <h4>References</h4>
+        <p>Kaur, Valarie. <em>A Sikh prayer for America.</em> 2016. <a href="https://valariekaur.com/2016/11/a-sikh-prayer-for-america-on-november-9th-2016/" target="_blank">valariekaur.com</a></p>
+        <p>Kermode, Frank. <em>The Sense of an Ending: Studies in the theory of fiction.</em> Oxford University Press. 2000.</p>
+        <p>Moore, M.L. &amp; Milkoreit, M. Imagination and transformations to sustainable and just futures. <em>Elementa: Science of the Anthropocene</em>, 2020. <a href="https://doi.org/10.1525/elementa.2020.081" target="_blank">doi.org/10.1525/elementa.2020.081</a></p>
+        <p>Beck, Ulrich. <em>The Metamorphosis of the World.</em> Polity Press, 2016.</p>
+      </div>
+
+      <a href="https://jamesdayers.substack.com/p/on-a-new-sense-of-endings" target="_blank" class="blog-substack-link">
+        Read on Substack →
+      </a>
+
+    </div>
+  </section>
+
+</main>
+
+</body>
+</html>
